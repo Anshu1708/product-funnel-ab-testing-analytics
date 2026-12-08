@@ -1,0 +1,62 @@
+{
+  "etl_audit": {
+    "raw_sessions": 41980,
+    "clean_sessions": 39320,
+    "duplicate_pings_removed": 850,
+    "bot_sessions_removed": 1450,
+    "contaminated_cross_variant_users": 180,
+    "contaminated_sessions_removed": 360
+  },
+  "srm_check": {
+    "control_sessions": 19636,
+    "treatment_sessions": 19684,
+    "chi2_stat": 0.0586,
+    "p_value": 0.8087,
+    "srm_passed": true
+  },
+  "primary_paid_conversion_test": {
+    "control_rate_pct": 5.09,
+    "treatment_rate_pct": 7.66,
+    "absolute_lift_pp": 2.57,
+    "relative_lift_pct": 50.6,
+    "ci_95_pp": [
+      2.09,
+      3.06
+    ],
+    "z_statistic": 10.443,
+    "p_value": 0.0,
+    "statistically_significant_95": true
+  },
+  "activation_rate_test": {
+    "control_rate_pct": 29.29,
+    "treatment_rate_pct": 37.98,
+    "absolute_lift_pp": 8.68,
+    "relative_lift_pct": 29.6,
+    "ci_95_pp": [
+      7.75,
+      9.61
+    ],
+    "z_statistic": 18.218,
+    "p_value": 0.0,
+    "statistically_significant_95": true
+  },
+  "d7_retention_test": {
+    "control_rate_pct": 8.17,
+    "treatment_rate_pct": 10.55,
+    "absolute_lift_pp": 2.38,
+    "relative_lift_pct": 29.1,
+    "ci_95_pp": [
+      1.8,
+      2.95
+    ],
+    "z_statistic": 8.093,
+    "p_value": 6.661e-16,
+    "statistically_significant_95": true
+  },
+  "device_segmentation": {
+    "mobile_activation_pp_lift": 11.09,
+    "mobile_conversion_pp_lift": 2.61,
+    "desktop_activation_pp_lift": 2.41,
+    "desktop_conversion_pp_lift": 2.45
+  }
+}

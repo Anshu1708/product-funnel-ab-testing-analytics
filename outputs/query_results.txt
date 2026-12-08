@@ -1,0 +1,45 @@
+=== QUERY 1 ===
+ total_valid_sessions  step_2_signup_started  step_3_activated  step_4_engaged  step_5_converted_paid  pct_landing_to_signup  pct_signup_to_activated  pct_activated_to_engaged  pct_engaged_to_paid  pct_overall_conversion
+                39320                  21828             13227            8643                   2507                  55.51                     60.6                     65.34                29.01                    6.38
+
+=== QUERY 2 ===
+  variant  sessions  activated_users  engaged_users  paid_conversions  d7_retained_users  activation_rate_pct  conversion_rate_pct  d7_retention_pct  total_revenue_inr  arpu_inr
+  control     19636             5752           3510               999               1605                29.29                 5.09              8.17           331001.0     16.86
+treatment     19684             7475           5133              1508               2077                37.98                 7.66             10.55           512292.0     26.03
+
+=== QUERY 3 ===
+device_type  control_sessions  treatment_sessions  control_activation_pct  treatment_activation_pct  activation_pp_lift  control_conv_pct  treatment_conv_pct  conversion_pp_lift  control_sec  treatment_sec
+    Desktop              5486                5538                   41.76                     44.17                2.41              6.94                9.39                2.45        115.3           52.1
+     Mobile             14150               14146                   24.46                     35.55               11.09              4.37                6.98                2.61        114.6           52.0
+
+=== QUERY 4 ===
+   channel  sessions  conversion_rate_pct  d7_retention_pct  total_revenue_inr  total_cac_spend_inr  roas_ratio
+   YouTube     10090                 7.17              9.39           239977.0             181527.0        1.32
+Search Ads      8802                 5.40              9.49           159925.0             334735.0        0.48
+ Instagram      7058                 3.61              7.74            86245.0             296573.0        0.29
+   Organic     13370                 7.88             10.13           357146.0                  0.0         NaN
+
+=== QUERY 5 ===
+session_week   variant  sessions  conversion_rate_pct  weekly_revenue_inr
+    2026-W30   control       582                 4.47             10974.0
+    2026-W30 treatment       559                 8.05             14655.0
+    2026-W31   control      2051                 5.61             36385.0
+    2026-W31 treatment      1916                 7.62             52654.0
+    2026-W32   control      1963                 4.94             32103.0
+    2026-W32 treatment      1941                 7.88             53247.0
+    2026-W33   control      1950                 4.72             29308.0
+    2026-W33 treatment      1950                 8.82             54028.0
+    2026-W34   control      1996                 4.86             30803.0
+    2026-W34 treatment      1967                 7.98             56243.0
+    2026-W35   control      1937                 4.75             32608.0
+    2026-W35 treatment      2026                 6.86             45261.0
+    2026-W36   control      1943                 4.22             25218.0
+    2026-W36 treatment      1976                 7.89             52744.0
+    2026-W37   control      1978                 6.27             41376.0
+    2026-W37 treatment      1960                 6.63             42270.0
+    2026-W38   control      1891                 4.97             34006.0
+    2026-W38 treatment      1952                 7.38             49056.0
+    2026-W39   control      1961                 5.56             32791.0
+    2026-W39 treatment      2022                 8.16             58635.0
+    2026-W40   control      1384                 5.13             25429.0
+    2026-W40 treatment      1415                 7.14             33499.0
