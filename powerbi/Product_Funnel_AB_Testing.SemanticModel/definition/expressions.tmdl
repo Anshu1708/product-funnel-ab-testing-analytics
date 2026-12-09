@@ -1,5 +1,5 @@
 expression DataFolderPath = "C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\03_product_funnel_ab_testing\data_clean" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 7ee0c5ed-2211-4e5f-a548-94adfa3acc99
+	lineageTag: d8f48e3d-4ad1-4b79-9102-ba53f2771386
 
 	annotation PBI_NavigationStepName = Navigation
 

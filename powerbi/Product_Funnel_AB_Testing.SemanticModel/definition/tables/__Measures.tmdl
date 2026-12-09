@@ -1,93 +1,93 @@
 table __Measures
-	lineageTag: 005647de-5d20-4a27-b639-47bec1246951
+	lineageTag: 99f17af5-4bf7-45dd-866f-ec02a1c79492
 
 	measure 'Valid Sessions' = COUNTROWS(fact_funnel_sessions)
 		formatString: #,##0
-		lineageTag: ba7fccc0-422e-4dff-8c33-f9743db754f3
+		lineageTag: df95b3ef-9000-4421-8120-8df34a656077
 
 	measure 'Signup Started Rate %' = DIVIDE(SUM(fact_funnel_sessions[step_signup_started]), [Valid Sessions], 0)
 		formatString: 0.00%
-		lineageTag: 3357ce67-d406-4d74-957c-205cfe5906a4
+		lineageTag: 78c63d8c-5055-4761-9de8-62625cd42102
 
 	measure 'Activation Rate %' = DIVIDE(SUM(fact_funnel_sessions[step_activated]), [Valid Sessions], 0)
 		formatString: 0.00%
-		lineageTag: 7c8fc682-8c81-4adf-904a-2c5beb139a25
+		lineageTag: 8c5bcc87-9d19-4022-a654-9a17127f7e85
 
 	measure 'Engaged Rate %' = DIVIDE(SUM(fact_funnel_sessions[step_engaged]), [Valid Sessions], 0)
 		formatString: 0.00%
-		lineageTag: 6fd458e7-9599-430c-a790-698549eed137
+		lineageTag: cd79337e-7eb6-4d86-a632-132d309080b6
 
 	measure 'Paid Conversion Rate %' = DIVIDE(SUM(fact_funnel_sessions[step_converted_paid]), [Valid Sessions], 0)
 		formatString: 0.00%
-		lineageTag: 23fbef77-4e4a-430b-843a-edaa9ad4c457
+		lineageTag: 19fdeab7-8000-4f34-b97d-94c696f8e114
 
 	measure 'D7 Retention Rate %' = DIVIDE(SUM(fact_funnel_sessions[retained_d7]), [Valid Sessions], 0)
 		formatString: 0.00%
-		lineageTag: e0b750e5-1dda-4ab6-ba87-4b163955fe4c
+		lineageTag: 09e67dc2-d742-45cd-a928-3d7edae61a4f
 
 	measure 'Control Paid Conversion %' = CALCULATE([Paid Conversion Rate %], fact_funnel_sessions[variant] = "control")
 		formatString: 0.00%
-		lineageTag: 0f29acba-4457-41c9-a730-699efc6ad50a
+		lineageTag: fefc39cd-54be-4326-b43c-3a41075a3157
 
 	measure 'Treatment Paid Conversion %' = CALCULATE([Paid Conversion Rate %], fact_funnel_sessions[variant] = "treatment")
 		formatString: 0.00%
-		lineageTag: dc059177-223b-4a67-82ee-bacbf52d2763
+		lineageTag: ac74fad2-2134-430f-b94c-90e96aaf61a6
 
 	measure 'Conversion Lift (pp)' = ([Treatment Paid Conversion %] - [Control Paid Conversion %]) * 100
 		formatString: +0.00;-0.00;0.00
-		lineageTag: 2fd0c25d-4827-45ca-b57e-9816ecc7921b
+		lineageTag: dcac57e5-dadd-4b30-bbb7-06ecec7678f3
 
 	measure 'Relative Conversion Lift %' = DIVIDE([Treatment Paid Conversion %] - [Control Paid Conversion %], [Control Paid Conversion %], 0)
 		formatString: +0.0%;-0.0%;0.0%
-		lineageTag: b808d78b-5b39-4048-bb44-e6de2118a81e
+		lineageTag: e6485a15-33b7-47b6-a2d0-0480eb98cd39
 
 	measure 'Total Revenue' = SUM(fact_funnel_sessions[revenue_inr])
 		formatString: ₹#,##0
-		lineageTag: 755ac5e2-0ffc-4de3-938e-fdc8c2021c19
+		lineageTag: b1642685-5927-4f31-8bec-9357a1b6c119
 
 	measure 'Total CAC Spend' = SUM(dim_users[acquisition_cost_inr])
 		formatString: ₹#,##0
-		lineageTag: 90dc9c5c-7863-4083-a6ab-cec7fa6a1e2d
+		lineageTag: 6a219a4f-c9f4-452a-899a-eaa438b88d0e
 
 	measure 'ARPU (INR)' = DIVIDE([Total Revenue], [Valid Sessions], 0)
 		formatString: ₹#,##0.00
-		lineageTag: cc51fbc8-ec5d-4745-a261-8d955fa88bce
+		lineageTag: 4c725d7a-fc10-46ee-a46e-e2da5427e2c0
 
 	measure 'Channel ROAS' = DIVIDE([Total Revenue], [Total CAC Spend], 0)
 		formatString: 0.00\x
-		lineageTag: 3b79a42f-7cc2-4f6a-bb9f-03d32c0ad19a
+		lineageTag: 87b0d574-10e2-46e8-a985-45ab5cbf9b41
 
 	measure 'YouTube ROAS' = CALCULATE([Channel ROAS], dim_users[channel] = "YouTube")
 		formatString: 0.00\x
-		lineageTag: ee366f01-0e08-46e5-98dd-80837c774b9b
+		lineageTag: 360daba3-8e5b-4e88-9347-3146f008cdc8
 
 	measure 'Instagram ROAS' = CALCULATE([Channel ROAS], dim_users[channel] = "Instagram")
 		formatString: 0.00\x
-		lineageTag: ed3c9781-39e8-454f-8392-0e68b1aef534
+		lineageTag: 06357f06-e3cc-46fd-869b-e389a230f75d
 
 	measure 'Avg Time to Activate (s)' = AVERAGE(fact_funnel_sessions[time_to_activate_sec])
 		formatString: 0.0\s
-		lineageTag: e3610bae-5169-4f3d-9fe9-5330f452ce65
+		lineageTag: 49dcc693-1f27-46f1-a3e9-16e7470c5cc0
 
 	measure 'Avg Dwell Seconds' = AVERAGE(fact_funnel_sessions[dwell_seconds])
 		formatString: 0.0\s
-		lineageTag: 480f8294-8b30-4b72-8697-e1a0332e9be9
+		lineageTag: e98436a2-9baf-4667-9487-24c76e69caa7
 
 	measure 'Total Paid Conversions' = SUM(fact_funnel_sessions[step_converted_paid])
 		formatString: #,##0
-		lineageTag: b209a07a-1d96-4cba-af5f-d1624d32c2ea
+		lineageTag: 17836060-be1c-4a9c-a077-fd5b2e62a896
 
 	measure 'Mobile Activation Lift pp' = (CALCULATE([Activation Rate %], fact_funnel_sessions[device_type] = "Mobile", fact_funnel_sessions[variant] = "treatment") - CALCULATE([Activation Rate %], fact_funnel_sessions[device_type] = "Mobile", fact_funnel_sessions[variant] = "control")) * 100
 		formatString: +0.00 \p\p
-		lineageTag: 49f1ad73-b861-46e9-954d-c22c551cfb84
+		lineageTag: 8225f6a2-1d7a-4b74-9c39-588e6ed19066
 
 	measure 'Desktop Activation Lift pp' = (CALCULATE([Activation Rate %], fact_funnel_sessions[device_type] = "Desktop", fact_funnel_sessions[variant] = "treatment") - CALCULATE([Activation Rate %], fact_funnel_sessions[device_type] = "Desktop", fact_funnel_sessions[variant] = "control")) * 100
 		formatString: +0.00 \p\p
-		lineageTag: 6a3e16db-4596-4c27-aeca-61c59c46a310
+		lineageTag: fab87b78-d098-4e36-8e83-034b7654f626
 
 	column Value
 		isHidden
-		lineageTag: 4248ec7e-11e0-4810-8685-54c0df08fe8a
+		lineageTag: c47a5b03-5a76-43e8-94b6-472decc62f2a
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Value]

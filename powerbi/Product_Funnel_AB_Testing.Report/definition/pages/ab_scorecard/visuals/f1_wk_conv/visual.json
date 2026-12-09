@@ -346,7 +346,7 @@
             "preset": {
               "expr": {
                 "Literal": {
-                  "Value": "'Custom'"
+                  "Value": "'Center'"
                 }
               }
             },

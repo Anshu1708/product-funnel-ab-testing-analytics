@@ -340,7 +340,7 @@ def run_ab_statistics_and_visuals(audit: dict, query_results: dict[str, pd.DataF
     ax4.legend()
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    plt.savefig(OUT_DIR / "dashboard_preview.png", dpi=160)
+    plt.savefig(OUT_DIR / "eda_summary_charts.png", dpi=160)
     plt.close(fig)
 
     mobile_row = q3[q3["device_type"] == "Mobile"].iloc[0]

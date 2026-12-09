@@ -1,28 +1,28 @@
 table dim_users
-	lineageTag: 718fd58c-f96d-4e81-b4bc-fa45a19070c2
+	lineageTag: b6e91a92-3ba8-4298-a0ad-1c9de95537ea
 
 	column user_id
 		dataType: string
-		lineageTag: 08c625b8-33c2-4f43-a4c4-b5aada9de7c7
+		lineageTag: faf23f1f-8c1d-4662-bc71-800f1f3c6ffd
 		summarizeBy: none
 		sourceColumn: user_id
 
 	column channel
 		dataType: string
-		lineageTag: 23f2150a-deee-419e-bb44-eb1fbb517eae
+		lineageTag: 45fb891f-42c4-45c5-bf92-7facc7962358
 		summarizeBy: none
 		sourceColumn: channel
 
 	column device_type
 		dataType: string
-		lineageTag: f623cc67-c7e3-492e-8c3c-5e086206d5a6
+		lineageTag: bb278848-919c-4737-9729-372496e71d0d
 		summarizeBy: none
 		sourceColumn: device_type
 
 	column acquisition_cost_inr
 		dataType: double
 		formatString: #,##0.00
-		lineageTag: 01e7c905-6f54-47b0-95cc-8a444e3f27d9
+		lineageTag: d96e3f10-0858-4abe-9eca-ee6b5fd82ba1
 		summarizeBy: sum
 		sourceColumn: acquisition_cost_inr
 

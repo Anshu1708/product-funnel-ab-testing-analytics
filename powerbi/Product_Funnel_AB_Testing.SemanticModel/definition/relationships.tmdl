@@ -1,10 +1,10 @@
-relationship db287b48-d5a1-4987-bc8d-6d9c72cf3b81
+relationship 7d63e4c8-913d-4c2c-9a67-6a5a7a1ddd83
 	fromCardinality: one
 	toCardinality: one
 	crossFilteringBehavior: bothDirections
 	fromColumn: fact_funnel_sessions.user_id
 	toColumn: dim_users.user_id
 
-relationship b5290ac7-d975-416c-9f70-a92e4caccb51
+relationship e6c50349-1cfe-4871-aaa4-f990a320c2e3
 	fromColumn: fact_funnel_sessions.session_date
 	toColumn: Calendar.Date

@@ -1,90 +1,90 @@
 table fact_funnel_sessions
-	lineageTag: c318b1a0-636d-43be-81aa-243899cac224
+	lineageTag: 4e589391-6afa-4484-be85-12577ab018a8
 
 	column session_id
 		dataType: string
-		lineageTag: 5437fa57-0f99-4021-833b-611f87d8a36f
+		lineageTag: ad23e1a5-21b0-49ca-9be7-194da1da522d
 		summarizeBy: none
 		sourceColumn: session_id
 
 	column user_id
 		dataType: string
-		lineageTag: a247d5e6-b3e1-4c76-b9b3-b261076031e0
+		lineageTag: da40b747-1772-4258-ab59-0487c8fca2c9
 		summarizeBy: none
 		sourceColumn: user_id
 
 	column session_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: a8ff87db-3301-4235-af1b-7e3e325d2211
+		lineageTag: 982d8a90-1b7a-46e1-a3ee-94bfea3900f9
 		summarizeBy: none
 		sourceColumn: session_date
 
 	column variant
 		dataType: string
-		lineageTag: 67953cea-c051-4d43-bec5-71e9cb3f1940
+		lineageTag: 0ea98848-38a4-423c-89a1-195bb2b00a36
 		summarizeBy: none
 		sourceColumn: variant
 
 	column device_type
 		dataType: string
-		lineageTag: 0372f976-3009-42eb-9a7a-43ece1939e19
+		lineageTag: 96baf39e-29b6-4fc4-993e-4a553d4b8f8a
 		summarizeBy: none
 		sourceColumn: device_type
 
 	column dwell_seconds
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 77a3873c-adbf-4907-affa-410462579677
+		lineageTag: 97fc49e6-f807-40c5-b068-8c615e6c449c
 		summarizeBy: sum
 		sourceColumn: dwell_seconds
 
 	column step_signup_started
 		dataType: int64
 		formatString: 0
-		lineageTag: ba7472e3-9a48-4c64-9c15-2f553b7f9c35
+		lineageTag: c3caff51-f0c3-4675-9383-66f08ee5287f
 		summarizeBy: sum
 		sourceColumn: step_signup_started
 
 	column step_activated
 		dataType: int64
 		formatString: 0
-		lineageTag: 8f8c3491-84a4-455a-ac00-c7c1acedc36e
+		lineageTag: 6b005962-dc0c-4283-9c6e-1ce0b8155fb9
 		summarizeBy: sum
 		sourceColumn: step_activated
 
 	column step_engaged
 		dataType: int64
 		formatString: 0
-		lineageTag: e5802b71-b8b1-43f5-ae3f-3f8c1a446a4d
+		lineageTag: c711aab0-5787-4633-972d-8623bbb61467
 		summarizeBy: sum
 		sourceColumn: step_engaged
 
 	column step_converted_paid
 		dataType: int64
 		formatString: 0
-		lineageTag: 55ab0cf6-773e-416e-ad30-9c585f0f92cc
+		lineageTag: ed82494a-1ab7-4dc8-939c-6baaefded7d7
 		summarizeBy: sum
 		sourceColumn: step_converted_paid
 
 	column retained_d7
 		dataType: int64
 		formatString: 0
-		lineageTag: 4009bec4-8f10-44b4-b163-bbb862f0efb8
+		lineageTag: eaf67d71-03da-4ada-b082-ca87cd88e7b4
 		summarizeBy: sum
 		sourceColumn: retained_d7
 
 	column time_to_activate_sec
 		dataType: double
 		formatString: 0.0
-		lineageTag: 7d45a35c-7492-44db-8a52-9febcbeaa897
+		lineageTag: 62ffb173-f62b-4aba-b138-3b807fdfd63e
 		summarizeBy: sum
 		sourceColumn: time_to_activate_sec
 
 	column revenue_inr
 		dataType: double
 		formatString: #,##0.00
-		lineageTag: 5fb043e3-8c04-48c3-a7fb-0e85be901900
+		lineageTag: 81aab004-9845-43b8-8d21-8d161ac33dff
 		summarizeBy: sum
 		sourceColumn: revenue_inr
 
