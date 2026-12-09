@@ -1,0 +1,10 @@
+relationship da1e0c19-fbdc-42ee-b209-34d19f56299d
+	fromCardinality: one
+	toCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_funnel_sessions.user_id
+	toColumn: dim_users.user_id
+
+relationship 11d32582-3ab7-46f5-91cd-af909162658d
+	fromColumn: fact_funnel_sessions.session_date
+	toColumn: Calendar.Date

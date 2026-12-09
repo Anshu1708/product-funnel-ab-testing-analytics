@@ -1,0 +1,37 @@
+table dim_users
+	lineageTag: 3c3d61b7-d48c-42ee-a52f-f94f4be64963
+
+	column user_id
+		dataType: string
+		lineageTag: b7560b87-b3ba-4a98-baa6-1f1143a25172
+		summarizeBy: none
+		sourceColumn: user_id
+
+	column channel
+		dataType: string
+		lineageTag: b64378eb-4f29-455a-aea0-4af18a664d18
+		summarizeBy: none
+		sourceColumn: channel
+
+	column device_type
+		dataType: string
+		lineageTag: 0ea13136-6cc0-4597-9e35-bb2ac3bb316c
+		summarizeBy: none
+		sourceColumn: device_type
+
+	column acquisition_cost_inr
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b2d26185-8f70-46db-b383-7d2df2a25af5
+		summarizeBy: sum
+		sourceColumn: acquisition_cost_inr
+
+	partition dim_users = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_users.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"user_id", type text}, {"channel", type text}, {"device_type", type text}, {"acquisition_cost_inr", type number}})
+				in
+					#"Changed Type"

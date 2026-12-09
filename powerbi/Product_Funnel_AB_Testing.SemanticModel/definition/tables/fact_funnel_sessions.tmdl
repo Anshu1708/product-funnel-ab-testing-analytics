@@ -1,0 +1,99 @@
+table fact_funnel_sessions
+	lineageTag: 0dc8a3fe-da9f-41aa-9b62-10a8f4b2d297
+
+	column session_id
+		dataType: string
+		lineageTag: 3964c751-4c3c-47e4-92dc-cb73d98b4296
+		summarizeBy: none
+		sourceColumn: session_id
+
+	column user_id
+		dataType: string
+		lineageTag: 5e4f89d6-e361-42e5-b8fc-1a4c050569a3
+		summarizeBy: none
+		sourceColumn: user_id
+
+	column session_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8ac29669-51fb-4598-aec9-821bc552f25b
+		summarizeBy: none
+		sourceColumn: session_date
+
+	column variant
+		dataType: string
+		lineageTag: 9bd0f299-5eec-4419-a4d1-52c2c2a480a4
+		summarizeBy: none
+		sourceColumn: variant
+
+	column device_type
+		dataType: string
+		lineageTag: 1faa6de6-70f3-42ae-964b-efdcbe2f054a
+		summarizeBy: none
+		sourceColumn: device_type
+
+	column dwell_seconds
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 2560adf7-2fd1-47a8-af7b-c8ff3e7c68f9
+		summarizeBy: sum
+		sourceColumn: dwell_seconds
+
+	column step_signup_started
+		dataType: int64
+		formatString: 0
+		lineageTag: ae6188ce-8ce8-45e5-b356-bfb8a513831f
+		summarizeBy: sum
+		sourceColumn: step_signup_started
+
+	column step_activated
+		dataType: int64
+		formatString: 0
+		lineageTag: b37ca041-5995-488c-9d66-34a1cf12f12d
+		summarizeBy: sum
+		sourceColumn: step_activated
+
+	column step_engaged
+		dataType: int64
+		formatString: 0
+		lineageTag: b4d49b1e-64a2-479f-83e2-e596c59b30e9
+		summarizeBy: sum
+		sourceColumn: step_engaged
+
+	column step_converted_paid
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f8b8bc8-4689-41cc-8edf-82388e975982
+		summarizeBy: sum
+		sourceColumn: step_converted_paid
+
+	column retained_d7
+		dataType: int64
+		formatString: 0
+		lineageTag: ce0c5ab5-a610-4211-8016-3244c7d1ceb2
+		summarizeBy: sum
+		sourceColumn: retained_d7
+
+	column time_to_activate_sec
+		dataType: double
+		formatString: 0.0
+		lineageTag: e191090f-0dde-4403-b0a3-fd7fbabc0ef0
+		summarizeBy: sum
+		sourceColumn: time_to_activate_sec
+
+	column revenue_inr
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: dd7f3537-8146-40c6-a162-345025ac34b9
+		summarizeBy: sum
+		sourceColumn: revenue_inr
+
+	partition fact_funnel_sessions = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_funnel_sessions.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"session_id", type text}, {"user_id", type text}, {"session_date", type date}, {"variant", type text}, {"device_type", type text}, {"dwell_seconds", Int64.Type}, {"step_signup_started", Int64.Type}, {"step_activated", Int64.Type}, {"step_engaged", Int64.Type}, {"step_converted_paid", Int64.Type}, {"retained_d7", Int64.Type}, {"time_to_activate_sec", type number}, {"revenue_inr", type number}})
+				in
+					#"Changed Type"

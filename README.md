@@ -31,7 +31,7 @@ Built a rigorous telemetry-cleaning, statistical testing, and SQL funnel attribu
 2. **SRM Chi-Square Validation (`SciPy`):** Tested observed Control vs Treatment session counts (`19,636` vs `19,684`) against a 50/50 split (`stats.chisquare`) to confirm experiment validity.
 3. **Two-Proportion Z-Tests & Confidence Intervals:** Implemented pooled two-proportion z-tests and unpooled 95% Wald confidence intervals across Paid Conversion, Activation Rate, and Day-7 Retention.
 4. **SQL Funnel & Channel Attribution (`sql/funnel_ab_queries.sql`):** Loaded `dim_users.csv` and `fact_funnel_sessions.csv` into SQLite and queried multi-step funnel drop-offs, Mobile vs Desktop lift splits, and channel-level CAC vs Revenue ROAS.
-5. **Visual & BI Summary (`powerbi/dax_measures.md` & `outputs/dashboard_preview.png`):** Generated a 4-panel executive chart and documented DAX measures for Power BI.
+5. **Visual & Power BI Dashboard (`powerbi/Product_Funnel_AB_Testing.pbip`, `powerbi/dax_measures.md` & `outputs/dashboard_preview.png`):** Built a 4-page custom-themed (**Indigo & Growth Mint**) Power BI Project (`.pbip` + TMDL + PBIR) with a Star Schema semantic model, weekly Calendar table, 21 DAX measures, and 4 interactive pages (**A/B Scorecard**, **Funnel Drop-Off**, **Channel ROAS**, **Device & Weekly**).
 
 ---
 
@@ -41,4 +41,4 @@ Built a rigorous telemetry-cleaning, statistical testing, and SQL funnel attribu
 ```bash
 python scripts/run_pipeline.py
 ```
-Connect Power BI Desktop to `data_clean/*.csv` using the relationships and DAX measures in [powerbi/dax_measures.md](powerbi/dax_measures.md).
+Open [Product_Funnel_AB_Testing.pbip](powerbi/Product_Funnel_AB_Testing.pbip) directly in **Power BI Desktop** (if cloned to a different path, update the `DataFolderPath` Power Query parameter under **Transform data → Edit parameters** to point to `data_clean/`, then save as `.pbix` if desired). See [powerbi/dax_measures.md](powerbi/dax_measures.md) for the DAX reference.

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://powerbi.com/product/schema#reportTheme",
+  "name": "ProductGrowthIndigoMint",
+  "dataColors": [
+    "#4F46E5",
+    "#10B981",
+    "#F59E0B",
+    "#EF4444",
+    "#06B6D4",
+    "#8B5CF6",
+    "#EC4899",
+    "#64748B"
+  ],
+  "good": "#10B981",
+  "neutral": "#4F46E5",
+  "bad": "#EF4444",
+  "foreground": "#0F172A",
+  "foregroundNeutralSecondary": "#475569",
+  "background": "#FFFFFF",
+  "backgroundLight": "#EEF2FF",
+  "accent": "#10B981",
+  "textClasses": {
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1B4B"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#0F172A"
+    },
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#10B981"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1B4B"
+    }
+  }
+}

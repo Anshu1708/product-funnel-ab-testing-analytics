@@ -1,0 +1,8 @@
+expression DataFolderPath =
+		"C:\Users\MacBookPro\.gemini\antigravity\scratch\anshu-data-analyst-portfolio\03_product_funnel_ab_testing\data_clean" meta
+		[
+			IsParameterQuery = true,
+			IsParameterQueryRequired = true,
+			Type = "Text"
+		]
+	lineageTag: 0d4288e9-9455-4963-9394-4170bca09550

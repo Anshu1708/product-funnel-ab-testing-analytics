@@ -1,0 +1,65 @@
+table Calendar
+	lineageTag: 11a94b3a-00ac-417f-9ade-89f8d386423b
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: bc89419e-c440-4690-b8c5-94394856d752
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		lineageTag: 0e5d8d50-a0cd-4b20-8395-d66a3771ccd8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		lineageTag: f8806aa9-7806-4216-bec4-9b98ef3f85f0
+		summarizeBy: none
+		sortByColumn: MonthNum
+		isNameInferred
+		sourceColumn: [Month]
+
+	column MonthNum
+		isHidden
+		lineageTag: cb7b103c-5dcb-45dd-a8d5-8e7651fa08df
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNum]
+
+	column YearMonth
+		lineageTag: 4598e567-f949-4240-8aa7-21033421c330
+		summarizeBy: none
+		sortByColumn: YearMonthSort
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+	column YearMonthSort
+		isHidden
+		lineageTag: d371d75d-e3b1-4ebb-b175-e4753af8fbb6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+	column Week
+		lineageTag: 9f06ec3c-1f72-445f-a7ab-ca70b7352c3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(2026, 7, 1), DATE(2026, 10, 31)),
+					"Year", YEAR([Date]),
+					"Month", FORMAT([Date], "MMM"),
+					"MonthNum", MONTH([Date]),
+					"YearMonth", FORMAT([Date], "yyyy-MM"),
+					"YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+					"Week", FORMAT([Date], "yyyy") & "-W" & FORMAT(WEEKNUM([Date], 2), "00")
+				)

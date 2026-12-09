@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Product_Funnel_AB_Testing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f7bc633-a6de-4c96-9624-cc7b99e6298b"
+  }
+}
